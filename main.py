@@ -23,7 +23,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import requests
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
-from fastapi.responses import HTMLResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, RedirectResponse, StreamingResponse
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from starlette.concurrency import run_in_threadpool
 from supabase import create_client
@@ -434,6 +434,12 @@ def backup_message(
 @app.get("/health")
 async def health():
     return {"status": "ok"}
+
+
+@app.get("/")
+async def root():
+    # Abrir o domínio na raiz leva direto ao painel, em vez de devolver 404.
+    return RedirectResponse(url="/dashboard")
 
 
 COURSE_LABELS = {"inss": "INSS", "tj": "TJ", "bb": "BB", "perpetuo": "Perpétuo"}
